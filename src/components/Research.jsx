@@ -54,8 +54,15 @@ const conferences = [
 
 const results = [
   { value: '2.83초', label: '응답 완료시간 중앙값', detail: '20문항 × 3회, 총 60회' },
-  { value: '18 / 19', label: '정답 근거쪽 포함', detail: '문서 내 질의에서 3회 모두 충족' },
-  { value: '17 / 19', label: '근거쪽과 필수문구 충족', detail: '문서 내 질의에서 3회 모두 충족' },
+  { value: '18 / 19', label: '정답 근거 페이지 포함', detail: '문서 내 19문항 중 3회 모두 충족' },
+  { value: '17 / 19', label: '근거 페이지와 필수문구 충족', detail: '문서 내 19문항 중 3회 모두 충족' },
+];
+
+const researchStack = [
+  { role: '검색', technologies: 'EmbeddingGemma 300M (Q4 ONNX) · ONNX Runtime · RRF' },
+  { role: '답변 생성', technologies: 'EXAONE 4.0 1.2B (Q4_K_M GGUF)' },
+  { role: '로컬 데이터', technologies: 'ObjectBox · JSON 벡터 색인 · PDF 자산' },
+  { role: '실행 환경', technologies: 'Android · 검색 CPU / 생성 NPU' },
 ];
 
 function ConferenceCard({ conference, onOpenGallery, onOpenCertificate }) {
@@ -201,19 +208,24 @@ export default function Research() {
             <span className="research-summary-label">BB21 PLUS 발표 연구 · 2026.12.17</span>
             <h3>온디바이스 문서참조 질의응답 시스템</h3>
             <p>Android 단말에서 문서와 모델을 로컬에 준비해 인터넷 연결 없이 질문에 답하고, 답변의 근거를 PDF 원문 페이지에서 직접 확인하는 RAG 기반 시스템을 구현했습니다.</p>
-            <div className="research-tags">
-              {['On-device LLM', 'Android', 'EmbeddingGemma 300M', 'EXAONE 4.0 1.2B', 'RRF', 'ObjectBox'].map((tag) => <span key={tag}>{tag}</span>)}
-            </div>
+            <dl className="research-stack" aria-label="연구 구현 기술 스택">
+              {researchStack.map(({ role, technologies }) => (
+                <div key={role}>
+                  <dt>{role}</dt>
+                  <dd>{technologies}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="research-methods">
             <div>
               <h4>문서 검색</h4>
-              <p>EmbeddingGemma의 768차원 의미 벡터와 키워드 검색 결과를 RRF로 결합해 질의별 근거 구절을 선택합니다.</p>
+              <p>768차원 의미 벡터 검색과 키워드 검색의 순위를 RRF로 결합합니다. 복합 질의는 항목별로 근거 구절을 선택합니다.</p>
             </div>
             <div>
               <h4>근거 기반 생성 및 검증</h4>
-              <p>EXAONE을 사용해 답변을 생성하고, 규칙 기반으로 수치·조건·누락을 검사합니다. 필요 시 원문 발췌로 보완합니다.</p>
+              <p>공개 양자화 모델로 근거 기반 답변을 생성하고, 수치·조건·누락을 규칙 기반으로 검사합니다. 필요 시 원문 발췌로 보완합니다.</p>
             </div>
             <div>
               <h4>PDF 원문 연결</h4>

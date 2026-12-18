@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Globe, Smartphone, Ambulance, BrainCircuit, Calendar, ExternalLink, FileText } from './LucideIcons';
+import { useState } from 'react';
+import { Globe, Smartphone, Ambulance, BrainCircuit, Calendar, ExternalLink } from './LucideIcons';
 import { Github } from './BrandIcons';
 import KioskDetailModal from './KioskDetailModal';
 import BreathDetailModal from './BreathDetailModal';
@@ -86,6 +86,7 @@ export default function Projects() {
             return (
               <div 
                 key={project.id} 
+                id={`project-${project.id}`}
                 className="project-card reveal-up"
                 style={{ 
                   cursor: isClickable ? 'pointer' : 'default',

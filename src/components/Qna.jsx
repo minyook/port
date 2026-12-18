@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Plus } from './LucideIcons';
 
 export default function Qna() {
@@ -8,12 +8,12 @@ export default function Qna() {
     {
       id: 1,
       question: '어떤 연구 분야에 집중하고 있나요?',
-      answer: '주로 컴퓨터 비전 기반의 시맨틱 세그먼테이션(Semantic Segmentation)과 UWB(초광대역 무선 기술) 등 이종 센서 데이터를 결합한 실시간 위치 인지 및 센서 퓨전(Sensor Fusion) 알고리즘 연구에 주력하고 있습니다. 이를 통해 자율주행이나 지능형 실내 탐색 시스템의 인지 성능을 고도화하고 있습니다.'
+      answer: '컴퓨터 비전과 UWB 기반 이종 센서 융합 연구를 수행했으며, 온디바이스 LLM 문서 질의응답 시스템도 구현했습니다. 석사과정에서는 VLA(Vision-Language-Action)와 3DGS(3D Gaussian Splatting)를 중심으로 연구 방향을 구체화하고 있습니다.'
     },
     {
       id: 2,
       question: '주로 사용하는 기술 스택은 무엇인가요?',
-      answer: 'AI 모델 설계 및 학습에는 PyTorch, Python, OpenCV를 기본적으로 사용하며, 최적화 및 시뮬레이션을 위해 C++을 다룹니다. 임베디드 및 모바일 애플리케이션 이식 환경을 구축하기 위해 Kotlin, Android SDK 환경에서의 개발에도 숙련되어 있습니다.'
+      answer: '컴퓨터 비전·딥러닝에는 Python, PyTorch, OpenCV를 사용하며 최적화와 시뮬레이션에 C++을 다룹니다. Android 앱은 Kotlin과 Android SDK로 개발했습니다. 온디바이스 RAG 연구에는 EmbeddingGemma, EXAONE, ONNX Runtime, ObjectBox를 활용했습니다.'
     },
     {
       id: 3,
@@ -28,7 +28,7 @@ export default function Qna() {
     {
       id: 5,
       question: '앞으로의 연구 및 학업 계획은 어떻게 되나요?',
-      answer: '동의대학교 컴퓨터소프트웨어공학과 영상 딥러닝 연구실 석사과정에 진학하여 자율주행 차량 및 소형 지능형 로봇이 주변 장애물을 신속하고 정확하게 인지하도록 돕는 실시간 경량 딥러닝 인지 백엔드 기술 연구를 고도화할 계획입니다.'
+      answer: '동의대학교 컴퓨터소프트웨어공학과 영상 딥러닝 연구실 석사과정에서 VLA로 시각·언어 정보를 로봇 행동에 연결하는 방법과 3DGS 기반 공간 재구성 기술을 연구할 계획입니다. 장기적으로 공간을 이해하고 실제 환경과 상호작용하는 AI를 탐구하고자 합니다.'
     }
   ];
 

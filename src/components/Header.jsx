@@ -50,6 +50,7 @@ export default function Header() {
     { name: 'ABOUT US', href: '#about', id: 'about' },
     { name: 'RESEARCH', href: '#research', id: 'research' },
     { name: 'PROJECT', href: '#projects', id: 'projects' },
+    { name: 'SKILLS', href: '#skills', id: 'skills' },
     { name: 'CONTACT', href: '#contact', id: 'contact' },
     { name: 'QnA', href: '#qna', id: 'qna' },
   ];
