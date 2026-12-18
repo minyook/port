@@ -1820,6 +1820,11 @@ body.modal-open {
     display: block;
 }
 
+.hero-slide--portrait img {
+    object-fit: contain;
+    background-color: #fff;
+}
+
 .hero-slider-dots {
     position: absolute;
     bottom: 20px;

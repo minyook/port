@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Sun, Moon } from './LucideIcons';
 
 export default function Header() {
@@ -48,6 +48,7 @@ export default function Header() {
 
   const navLinks = [
     { name: 'ABOUT US', href: '#about', id: 'about' },
+    { name: 'RESEARCH', href: '#research', id: 'research' },
     { name: 'PROJECT', href: '#projects', id: 'projects' },
     { name: 'CONTACT', href: '#contact', id: 'contact' },
     { name: 'QnA', href: '#qna', id: 'qna' },

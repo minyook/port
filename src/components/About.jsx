@@ -1,5 +1,4 @@
-import React from 'react';
-import { Mail, Phone, MapPin, GraduationCap, Users, Trophy } from './LucideIcons';
+import { GraduationCap, Users, Trophy } from './LucideIcons';
 
 
 export default function About() {
@@ -10,7 +9,7 @@ export default function About() {
         {/* Section Header */}
         <div className="section-header">
           <span className="section-tag">ABOUT US / PHILOSOPHY</span>
-          <h2 className="section-title">본질과 기능의 융합을 통한 인지 기술 구현</h2>
+          <h2 className="section-title">3D 공간 이해와 로봇 행동 지능 연구</h2>
         </div>
         
         {/* Asymmetric 2-Column Grid */}
@@ -35,9 +34,9 @@ export default function About() {
           {/* Right Column: Narrative & History */}
           <div className="about-details reveal-right">
             <p className="about-text" style={{ fontSize: '16px', lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '32px' }}>
-              영상 비전 엔지니어 임민욱입니다. 동의대학교 컴퓨터소프트웨어공학과 영상 딥러닝 연구실 석사과정생으로, 자율주행의 핵심인 시맨틱 세그먼테이션(Semantic Segmentation) 등 최신 컴퓨터 비전 기술을 깊이 있게 연구하고 있습니다.
+              영상 비전 엔지니어 임민욱입니다. 동의대학교 컴퓨터소프트웨어공학과 영상 딥러닝 연구실 석사과정생으로, 컴퓨터 비전을 기반으로 3차원 공간 이해와 로봇 행동 지능에 연구 관심을 확장하고 있습니다.
               <br /><br />
-              카메라 비전뿐만 아니라 <strong>UWB(초광대역 무선 기술) 등 이종 센서 데이터를 융합(Sensor Fusion)</strong>하여, 모바일 환경에서 실시간으로 구동되는 최적화된 AI 인지 시스템을 개발하는 데 강점이 있습니다.
+              앞으로는 시각·언어 정보와 로봇의 행동을 연결하는 <strong>VLA (Vision-Language-Action)</strong> 모델과 실제 환경을 3차원으로 재구성하는 <strong>3DGS (3D Gaussian Splatting)</strong>를 중심으로 연구할 계획입니다. 이를 통해 공간을 이해하고 물리적 환경과 상호작용하는 AI 기술을 탐구하고자 합니다.
             </p>
             
             {/* Profile detail */}
@@ -72,7 +71,7 @@ export default function About() {
               <div className="history-item">
                 <div className="history-date">2026.09 ~ 2028.02</div>
                 <div className="history-name">동의대학교 대학원 석사과정</div>
-                <div className="history-desc">컴퓨터소프트웨어공학과 영상딥러닝 연구실 석사과정 연구원 (실시간 시맨틱 세그먼테이션 연구)</div>
+                <div className="history-desc">컴퓨터소프트웨어공학과 영상딥러닝 연구실 석사과정 연구원 · VLA 및 3DGS 중심 연구 방향 구체화</div>
               </div>
               <div className="history-item">
                 <div className="history-date">2024.07 ~ 2026.08</div>
@@ -99,11 +98,6 @@ export default function About() {
             </h3>
             <div className="history-list">
               <div className="history-item">
-                <div className="history-date">2023.07 ~ 현재</div>
-                <div className="history-name">부산 연합 IT 동아리 PROJECT 운영진</div>
-                <div className="history-desc">프로젝트 기획 및 조율, 기술 세미나 진행, 개발 파트 멘토링 담당</div>
-              </div>
-              <div className="history-item">
                 <div className="history-date">2026.03 ~ 2026.06</div>
                 <div className="history-name">GDGoC DEU 활동</div>
                 <div className="history-desc">Google Developer Groups on Campus 멤버로 참여하여 개발 기술 교류 진행</div>
@@ -112,6 +106,11 @@ export default function About() {
                 <div className="history-date">2026.05.29</div>
                 <div className="history-name">2026년도 춘계학술대회 참여</div>
                 <div className="history-desc">컴퓨터 비전 및 딥러닝 관련 학술 연구 성과 발표 및 교류 진행</div>
+              </div>
+              <div className="history-item">
+                <div className="history-date">2023.07 ~ 2025.12</div>
+                <div className="history-name">부산 연합 IT 동아리 PROJECT 운영진</div>
+                <div className="history-desc">프로젝트 기획 및 조율, 기술 세미나 진행, 개발 파트 멘토링 담당</div>
               </div>
               <div className="history-item">
                 <div className="history-date">2024.04 ~ 2024.08</div>
@@ -127,6 +126,16 @@ export default function About() {
               <Trophy size={20} /> Awards & Honors
             </h3>
             <div className="history-list">
+              <div className="history-item">
+                <div className="history-date">2026.12.17</div>
+                <a href="#research-bb21" className="history-name research-history-link">BB21 Plus 7단계 4차년도 학술대회 우수논문상</a>
+                <div className="history-desc">온디바이스 LLM 기반 문서참조 질의응답 시스템 · 부산테크노파크</div>
+              </div>
+              <div className="history-item">
+                <div className="history-date">2026.11.27</div>
+                <a href="#research-ksiis" className="history-name research-history-link">한국산업정보학회 추계학술대회 우수논문상</a>
+                <div className="history-desc">온디바이스 sLLM을 활용한 문서 참조 질의응답 시스템</div>
+              </div>
               <div className="history-item">
                 <div className="history-date">2026.07.08</div>
                 <div className="history-name">부산 SW 품질캠프 테스팅 대회 참여</div>

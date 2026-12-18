@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowRight } from './LucideIcons';
 import MagneticButton from './MagneticButton';
 
@@ -8,18 +8,19 @@ export default function Hero() {
   const slides = [
     {
       id: 1,
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-      alt: 'Minimalist Interior Design Studio'
+      image: `${import.meta.env.BASE_URL}document/profile.jpg`,
+      alt: '임민욱 프로필 사진',
+      portrait: true
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
-      alt: 'Modern Workspace & Architecture office'
+      image: `${import.meta.env.BASE_URL}document/research/bb21/award-01.webp`,
+      alt: 'BB21 Plus 학술대회 우수논문상 수상'
     },
     {
       id: 3,
-      image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
-      alt: 'Creative Design Studio Philosophy'
+      image: `${import.meta.env.BASE_URL}document/research/bb21/presentation-04.webp`,
+      alt: 'BB21 Plus 학술대회 연구 발표'
     }
   ];
 
@@ -67,7 +68,7 @@ export default function Hero() {
                 style={{ transform: `translateX(-${activeSlide * 100}%)` }}
               >
                 {slides.map((slide) => (
-                  <div className="hero-slide" key={slide.id}>
+                  <div className={`hero-slide${slide.portrait ? ' hero-slide--portrait' : ''}`} key={slide.id}>
                     <img 
                       src={slide.image} 
                       alt={slide.alt} 
@@ -78,12 +79,13 @@ export default function Hero() {
               
               {/* Dot Indicators */}
               <div className="hero-slider-dots">
-                {slides.map((_, index) => (
+                {slides.map((slide, index) => (
                   <button
                     key={index}
                     className={`hero-dot ${activeSlide === index ? 'active' : ''}`}
                     onClick={() => setActiveSlide(index)}
-                    aria-label={`슬라이드 ${index + 1}로 이동`}
+                    aria-label={`${slide.alt} 보기`}
+                    aria-pressed={activeSlide === index}
                   />
                 ))}
               </div>

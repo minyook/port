@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import useScrollReveal from './hooks/useScrollReveal';
 import Cursor from './components/Cursor';
 import Background from './components/Background';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
+import Research from './components/Research';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Qna from './components/Qna';
@@ -55,6 +56,7 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Research />
         <Projects />
         <Skills />
         <Qna />
