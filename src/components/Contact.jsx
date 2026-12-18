@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Mail, Phone, Globe, Send } from './LucideIcons';
-import MagneticButton from './MagneticButton';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -55,7 +54,7 @@ export default function Contact() {
         setStatus('error');
         setResultMessage(data.message || '오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
       }
-    } catch (err) {
+    } catch {
       setStatus('error');
       setResultMessage('서버 전송 중 오류가 발생했습니다.');
     }
@@ -74,7 +73,7 @@ export default function Contact() {
         {/* Section Header */}
         <div className="section-header">
           <span className="section-tag">CONTACT</span>
-          <h2 className="section-title">프로젝트 제안 & 협업 문의</h2>
+          <h2 className="section-title">연구 및 프로젝트 협업 문의</h2>
         </div>
         
         <div className="contact-wrapper">
@@ -82,7 +81,7 @@ export default function Contact() {
           {/* Left Column: Text Info */}
           <div className="contact-info reveal-left">
             <p className="contact-text" style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: '1.7', marginBottom: '40px' }}>
-              공동 연구, 프로젝트 협업, 외주 개발 의뢰 등 비즈니스 제안 및 궁금하신 사항이 있으시면 아래 양식을 통해 편하게 메시지를 보내주시기 바랍니다.
+              컴퓨터 비전, 로봇 행동 지능, 3차원 공간 이해 및 AI 개발에 관한 연구 교류와 협업을 환영합니다. 이메일 또는 문의 양식으로 연락해주세요.
             </p>
             
             <div className="contact-details-list" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -196,15 +195,15 @@ export default function Contact() {
               )}
 
               {/* Submit Button */}
-              <MagneticButton 
+              <button
                 type="submit" 
                 className="btn btn-primary"
                 style={{ width: '100%', justifyContent: 'center', gap: '8px' }}
                 disabled={status === 'submitting'}
               >
-                <span>{status === 'submitting' ? 'SENDING...' : 'SUBMIT REQUEST'}</span>
+                <span>{status === 'submitting' ? '전송 중...' : '메시지 보내기'}</span>
                 <Send size={15} />
-              </MagneticButton>
+              </button>
 
             </form>
           </div>

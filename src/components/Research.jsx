@@ -188,10 +188,79 @@ export default function Research() {
     <section className="section research" id="research">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">RESEARCH & AWARDS</span>
-          <h2 className="section-title">학술 발표 및 수상 실적</h2>
+          <span className="section-tag">SELECTED RESEARCH</span>
+          <h2 className="section-title">대표 연구</h2>
         </div>
+        <article className="research-summary">
+          <div className="featured-research-layout">
+            <figure className="research-app-visual">
+              <div className="research-app-screens">
+                <div>
+                  <img src={evidencePath('bb21', 'app-answer.webp')} alt="온디바이스 앱에서 스마트교차로 질문에 답변하고 참조 문서를 표시한 실제 화면" width="738" height="1600" loading="lazy" />
+                  <span>질의응답</span>
+                </div>
+                <div>
+                  <img src={evidencePath('bb21', 'app-source.webp')} alt="답변의 근거인 PDF 원문 페이지를 오프라인으로 확인하는 실제 화면" width="738" height="1600" loading="lazy" />
+                  <span>PDF 원문 확인</span>
+                </div>
+              </div>
+              <figcaption>BB21 Plus 발표자료 · 실제 Android 앱 화면</figcaption>
+            </figure>
+            <div className="research-summary-intro">
+              <span className="research-summary-label">2026 · ON-DEVICE AI</span>
+              <h3>온디바이스 LLM 기반<br className="desktop-break" /> 문서참조 질의응답 시스템</h3>
+              <p>Android 단말에서 인터넷 연결 없이 문서 기반 질문에 응답하고, 답변의 근거를 PDF 원문 페이지로 직접 연결하는 RAG 시스템을 구현했습니다.</p>
+              <div className="research-feature-tags"><span>On-device RAG</span><span>Android</span><span>LLM Inference</span></div>
+              <div className="research-results-heading">
+                <h4>모바일 실측 결과</h4>
+                <span>Galaxy S24 Ultra · 2026.12.07</span>
+              </div>
+              <div className="research-results">
+                {results.map((result) => (
+                  <div className="research-result" key={result.label}>
+                    <strong>{result.value}</strong>
+                    <h5>{result.label}</h5>
+                    <p>{result.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="research-feature-actions">
+                <a className="btn btn-primary" href={evidencePath('bb21', 'presentation.pptx')} download="BB21-Plus-발표자료.pptx"><FileText size={16} /> 발표자료</a>
+                <a className="btn btn-outline" href="#research-awards"><Trophy size={16} /> 학술대회·수상 이력</a>
+              </div>
+            </div>
+          </div>
+          <details className="research-detail">
+            <summary>연구 방법 및 구현 기술 스택 <ArrowRight size={16} /></summary>
+            <div className="research-detail-content">
+              <dl className="research-stack" aria-label="연구 구현 기술 스택">
+                {researchStack.map(({ role, technologies }) => (
+                  <div key={role}><dt>{role}</dt><dd>{technologies}</dd></div>
+                ))}
+              </dl>
+              <div className="research-methods">
+                <div>
+                  <h4>문서 검색</h4>
+                  <p>768차원 의미 벡터 검색과 키워드 검색의 순위를 RRF로 결합합니다. 복합 질의는 항목별로 근거 구절을 선택합니다.</p>
+                </div>
+                <div>
+                  <h4>근거 기반 생성 및 검증</h4>
+                  <p>공개 양자화 모델로 답변을 생성하고 수치·조건·누락을 규칙 기반으로 검사합니다. 필요 시 원문 발췌로 보완합니다.</p>
+                </div>
+                <div>
+                  <h4>PDF 원문 연결</h4>
+                  <p>문서 ID와 페이지를 통해 출처를 표시합니다. 네트워크를 차단한 환경에서 5개 사례 모두 원문 연결을 확인했습니다.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <p className="research-limitations">개발 질의 중심의 단일 기기 평가(검색 CPU / 생성 NPU) 결과입니다. 검색 실패와 복합 조건 누락이 각각 1문항에서 발생했으며, 새로운 질의집합과 CPU/NPU 비교 평가를 후속 연구로 계획했습니다.</p>
+        </article>
 
+        <div className="research-awards-heading" id="research-awards">
+          <h3>학술 발표 및 수상 실적</h3>
+          <p>학술대회 2회 우수논문상 · 상장 및 발표 증빙</p>
+        </div>
         <div className="research-grid">
           {conferences.map((conference) => (
             <ConferenceCard
@@ -202,52 +271,6 @@ export default function Research() {
             />
           ))}
         </div>
-
-        <article className="research-summary reveal-up">
-          <div className="research-summary-intro">
-            <span className="research-summary-label">BB21 PLUS 발표 연구 · 2026.12.17</span>
-            <h3>온디바이스 문서참조 질의응답 시스템</h3>
-            <p>Android 단말에서 문서와 모델을 로컬에 준비해 인터넷 연결 없이 질문에 답하고, 답변의 근거를 PDF 원문 페이지에서 직접 확인하는 RAG 기반 시스템을 구현했습니다.</p>
-            <dl className="research-stack" aria-label="연구 구현 기술 스택">
-              {researchStack.map(({ role, technologies }) => (
-                <div key={role}>
-                  <dt>{role}</dt>
-                  <dd>{technologies}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="research-methods">
-            <div>
-              <h4>문서 검색</h4>
-              <p>768차원 의미 벡터 검색과 키워드 검색의 순위를 RRF로 결합합니다. 복합 질의는 항목별로 근거 구절을 선택합니다.</p>
-            </div>
-            <div>
-              <h4>근거 기반 생성 및 검증</h4>
-              <p>공개 양자화 모델로 근거 기반 답변을 생성하고, 수치·조건·누락을 규칙 기반으로 검사합니다. 필요 시 원문 발췌로 보완합니다.</p>
-            </div>
-            <div>
-              <h4>PDF 원문 연결</h4>
-              <p>문서 ID와 페이지를 통해 답변 출처를 표시합니다. 네트워크를 차단한 환경에서 5개 사례 모두 원문 연결을 확인했습니다.</p>
-            </div>
-          </div>
-
-          <div className="research-results-heading">
-            <h4>모바일 실측 결과</h4>
-            <span>Galaxy S24 Ultra · 검색 CPU / 생성 NPU · 2026.12.07</span>
-          </div>
-          <div className="research-results">
-            {results.map((result) => (
-              <div className="research-result" key={result.label}>
-                <strong>{result.value}</strong>
-                <h5>{result.label}</h5>
-                <p>{result.detail}</p>
-              </div>
-            ))}
-          </div>
-          <p className="research-limitations">개발 질의 중심의 단일 기기 평가 결과입니다. 검색 실패와 복합 조건의 누락이 각각 1문항에서 발생해, 새로운 질의집합과 CPU/NPU 비교 평가를 후속 연구로 계획했습니다.</p>
-        </article>
       </div>
 
       {evidence && <EvidenceDialog conference={evidence.conference} initialIndex={evidence.index} isCertificate={evidence.isCertificate} onClose={() => setEvidence(null)} />}

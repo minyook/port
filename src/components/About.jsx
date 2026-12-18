@@ -1,66 +1,45 @@
-import { GraduationCap, Users, Trophy } from './LucideIcons';
+import { BrainCircuit, GraduationCap, ScanEye, Users, Trophy } from './LucideIcons';
 
 
 export default function About() {
   return (
     <section className="section about" id="about">
       <div className="container">
-        
-        {/* Section Header */}
         <div className="section-header">
-          <span className="section-tag">ABOUT US / PHILOSOPHY</span>
-          <h2 className="section-title">3D 공간 이해와 로봇 행동 지능 연구</h2>
+          <span className="section-tag">RESEARCH INTERESTS</span>
+          <h2 className="section-title">연구 관심 분야</h2>
+          <p className="section-intro">석사과정에서 시각적 공간 이해와 로봇 행동을 연결하는 연구를 탐구할 계획입니다.</p>
         </div>
-        
-        {/* Asymmetric 2-Column Grid */}
-        <div className="about-grid">
-          
-          {/* Left Column: Asymmetric Overlapping Images */}
-          <div className="about-gallery reveal-left">
-            <div className="about-gallery-item-1">
-              <img 
-                src={`${import.meta.env.BASE_URL}document/about_vision.png`} 
-                alt="Autonomous Driving LiDAR & Object Detection" 
-              />
-            </div>
-            <div className="about-gallery-item-2">
-              <img 
-                src={`${import.meta.env.BASE_URL}document/about_network.png`} 
-                alt="UWB Smart Tag & Positioning Devices" 
-              />
-            </div>
-          </div>
-          
-          {/* Right Column: Narrative & History */}
-          <div className="about-details reveal-right">
-            <p className="about-text" style={{ fontSize: '16px', lineHeight: '1.8', color: 'var(--text-secondary)', marginBottom: '32px' }}>
-              영상 비전 엔지니어 임민욱입니다. 동의대학교 컴퓨터소프트웨어공학과 영상 딥러닝 연구실 석사과정생으로, 컴퓨터 비전을 기반으로 3차원 공간 이해와 로봇 행동 지능에 연구 관심을 확장하고 있습니다.
-              <br /><br />
-              앞으로는 시각·언어 정보와 로봇의 행동을 연결하는 <strong>VLA (Vision-Language-Action)</strong> 모델과 실제 환경을 3차원으로 재구성하는 <strong>3DGS (3D Gaussian Splatting)</strong>를 중심으로 연구할 계획입니다. 이를 통해 공간을 이해하고 물리적 환경과 상호작용하는 AI 기술을 탐구하고자 합니다.
-            </p>
-            
-            {/* Profile detail */}
-            <div className="profile-meta-minimal" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginTop: '24px', padding: '20px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-              <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                <strong>이름:</strong> 임민욱 (Min-yook Lim)
-              </div>
-              <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                <strong>연락처:</strong> 010-2470-8336
-              </div>
-              <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                <strong>이메일:</strong> limminyuk0815@gmail.com
-              </div>
-              <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                <strong>위치:</strong> 부산, 대한민국
-              </div>
-            </div>
-
-          </div>
-
+        <div className="interest-grid">
+          <article className="interest-card">
+            <span className="interest-icon"><BrainCircuit size={26} /></span>
+            <p className="interest-label">EMBODIED AI</p>
+            <h3>Vision-Language-Action (VLA)</h3>
+            <p>시각과 언어 정보를 바탕으로 물리적 환경을 이해하고 로봇의 행동을 생성하는 모델을 연구하고자 합니다.</p>
+            <ul className="skill-tags"><li>VLA</li><li>Multimodal AI</li><li>Robot Learning</li></ul>
+          </article>
+          <article className="interest-card">
+            <span className="interest-icon"><ScanEye size={26} /></span>
+            <p className="interest-label">SPATIAL INTELLIGENCE</p>
+            <h3>3D Gaussian Splatting (3DGS)</h3>
+            <p>실제 환경의 시각적 정보를 3차원으로 재구성하고, 장면을 효율적으로 표현하며 이해하는 기술을 탐구할 계획입니다.</p>
+            <ul className="skill-tags"><li>3D Reconstruction</li><li>Gaussian Splatting</li><li>Scene Representation</li></ul>
+          </article>
         </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* 3-Column History Grid (Education, Activities, Awards) */}
-        <div className="about-history-grid reveal-up" style={{ marginTop: '80px' }}>
+export function Experience() {
+  return (
+    <section className="section experience" id="experience">
+      <div className="container">
+        <div className="section-header">
+          <span className="section-tag">EXPERIENCE & HONORS</span>
+          <h2 className="section-title">학력 및 활동 이력</h2>
+        </div>
+        <div className="about-history-grid">
           
           {/* Column 1: Education & Research */}
           <div className="history-col">
@@ -71,7 +50,7 @@ export default function About() {
               <div className="history-item">
                 <div className="history-date">2026.09 ~ 2028.02</div>
                 <div className="history-name">동의대학교 대학원 석사과정</div>
-                <div className="history-desc">컴퓨터소프트웨어공학과 영상딥러닝 연구실 석사과정 연구원 · VLA 및 3DGS 중심 연구 방향 구체화</div>
+                <div className="history-desc">컴퓨터소프트웨어공학과 영상딥러닝 연구실 (지도교수 권순각) · VLA 및 3DGS 중심 연구 방향 구체화</div>
               </div>
               <div className="history-item">
                 <div className="history-date">2024.07 ~ 2026.08</div>

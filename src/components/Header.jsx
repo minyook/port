@@ -20,10 +20,10 @@ export default function Header() {
       }
 
       // 3. Highlight menu item based on scrolling position
-      const sections = document.querySelectorAll('section');
+      const sections = document.querySelectorAll('main > section[id]');
       let currentSection = 'hero';
       sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 150;
+        const sectionTop = section.offsetTop - 120;
         const sectionHeight = section.clientHeight;
         if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
           currentSection = section.getAttribute('id');
@@ -32,7 +32,8 @@ export default function Header() {
       setActiveSection(currentSection);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -47,12 +48,12 @@ export default function Header() {
   };
 
   const navLinks = [
-    { name: 'ABOUT US', href: '#about', id: 'about' },
-    { name: 'RESEARCH', href: '#research', id: 'research' },
-    { name: 'PROJECT', href: '#projects', id: 'projects' },
-    { name: 'SKILLS', href: '#skills', id: 'skills' },
-    { name: 'CONTACT', href: '#contact', id: 'contact' },
-    { name: 'QnA', href: '#qna', id: 'qna' },
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Research', href: '#research', id: 'research' },
+    { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
   return (
@@ -65,8 +66,8 @@ export default function Header() {
 
       <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="header-container">
-          <a href="#" className="logo">
-            <span>MIN</span>YOOK
+          <a href="#hero" className="logo" aria-label="임민욱 홈">
+            <span className="brand-mark">ML</span> <span className="brand-name">Min-yook Lim</span>
           </a>
           
           <nav className={`nav ${isMenuOpen ? 'open' : ''}`} id="nav-menu">
@@ -76,6 +77,7 @@ export default function Header() {
                   <a 
                     href={link.href} 
                     className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
+                    aria-current={activeSection === link.id ? 'location' : undefined}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
@@ -103,7 +105,9 @@ export default function Header() {
               className={`menu-toggle ${isMenuOpen ? 'open' : ''}`} 
               id="menu-toggle" 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="메뉴 열기"
+              aria-label={isMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
+              aria-expanded={isMenuOpen}
+              aria-controls="nav-menu"
             >
               <span className="bar"></span>
               <span className="bar"></span>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { ChevronUp } from './LucideIcons';
 
 export default function Footer() {

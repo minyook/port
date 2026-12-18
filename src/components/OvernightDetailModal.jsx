@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { X } from './LucideIcons';
 
 export default function OvernightDetailModal({ onClose }) {
@@ -169,7 +169,7 @@ export default function OvernightDetailModal({ onClose }) {
             </thead>
             <tbody>
               <tr>
-                <td rowspan="2"><strong>태도 (Attitude - 20점)</strong></td>
+                <td rowSpan="2"><strong>태도 (Attitude - 20점)</strong></td>
                 <td>👁️ 시선 집중도</td>
                 <td>10점</td>
                 <td>MediaPipe로 추출된 정면 청중 응시 프레임 비율</td>
@@ -180,7 +180,7 @@ export default function OvernightDetailModal({ onClose }) {
                 <td>YOLO-Pose의 양손 손목 3D 좌표 변위 역동성 및 어깨 수평 변위</td>
               </tr>
               <tr>
-                <td rowspan="3"><strong>목소리 (Voice - 30점)</strong></td>
+                <td rowSpan="3"><strong>목소리 (Voice - 30점)</strong></td>
                 <td>🔊 음성 피치 안정도</td>
                 <td>10점</td>
                 <td>Praat 기반 주파수 및 데시벨 분포 변동 계수 (Jitter, Shimmer)</td>
@@ -196,7 +196,7 @@ export default function OvernightDetailModal({ onClose }) {
                 <td>분당 말버릇(어, 음, 진짜 등) 감지 수 (3회 이하 만점, 초과 시 감점)</td>
               </tr>
               <tr>
-                <td rowspan="4"><strong>내용 (Content - 50점)</strong></td>
+                <td rowSpan="4"><strong>내용 (Content - 50점)</strong></td>
                 <td>📂 발화-PPT 싱크</td>
                 <td>15점</td>
                 <td>음성 발화 텍스트와 슬라이드 장표 텍스트 간의 보조 매칭 일치성</td>

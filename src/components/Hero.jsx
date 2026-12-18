@@ -1,98 +1,42 @@
-import { useState, useEffect } from 'react';
-import { ArrowRight } from './LucideIcons';
-import MagneticButton from './MagneticButton';
+import { ArrowRight, GraduationCap, Mail, MapPin, Trophy } from './LucideIcons';
+import { Github } from './BrandIcons';
 
 export default function Hero() {
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  const slides = [
-    {
-      id: 1,
-      image: `${import.meta.env.BASE_URL}document/profile.jpg`,
-      alt: '임민욱 프로필 사진',
-      portrait: true
-    },
-    {
-      id: 2,
-      image: `${import.meta.env.BASE_URL}document/research/bb21/award-01.webp`,
-      alt: 'BB21 Plus 학술대회 우수논문상 수상'
-    },
-    {
-      id: 3,
-      image: `${import.meta.env.BASE_URL}document/research/bb21/presentation-04.webp`,
-      alt: 'BB21 Plus 학술대회 연구 발표'
-    }
-  ];
-
-  // Auto-play slider every 4 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
-
   return (
-    <section className="section hero" id="hero" style={{ height: 'auto', minHeight: '100vh', display: 'flex', alignItems: 'center', padding: '120px 0 80px 0' }}>
+    <section className="section hero" id="hero">
       <div className="container hero-container">
-        
-        {/* Left Column: Title and details */}
         <div className="hero-content">
-          <span className="hero-subtitle reveal-up">
-            Computer Vision Engineer
-          </span>
-          <h1 className="hero-title reveal-up" style={{ transitionDelay: '0.1s' }}>
-            임민욱 <span style={{ fontWeight: '300' }}>포트폴리오</span><br />
-            <span style={{ color: 'var(--primary)' }}>영상 비전</span> 엔지니어
-          </h1>
-          <p className="hero-desc reveal-up" style={{ transitionDelay: '0.2s' }}>
-            동의대학교 컴퓨터소프트웨어공학과 영상 딥러닝 연구실 석사과정생으로, 자율주행의 핵심인 시맨틱 세그먼테이션(Semantic Segmentation) 등 최신 컴퓨터 비전 기술을 깊이 있게 연구하고 있습니다.
+          <div className="hero-affiliation"><GraduationCap size={17} /> 동의대학교 · 영상딥러닝 연구실</div>
+          <h1 className="hero-title">임민욱 <span>Min-yook Lim</span></h1>
+          <p className="hero-role">Computer Vision & AI Researcher</p>
+          <p className="hero-desc">
+            동의대학교 컴퓨터소프트웨어공학과 권순각 교수님의 영상딥러닝 연구실 소속 석사과정 연구원으로, 컴퓨터 비전을 기반으로
+            3차원 공간 이해와 로봇 행동 지능에 연구 관심을 확장하고 있습니다.
+            <strong> VLA와 3D Gaussian Splatting</strong>을 중심으로 연구 방향을 구체화하고 있습니다.
           </p>
-          <div className="hero-btns reveal-up" style={{ transitionDelay: '0.3s', display: 'flex', gap: '16px' }}>
-            <MagneticButton href="#projects" className="btn btn-primary">
-              <span>PROJECTS</span>
-              <ArrowRight size={16} />
-            </MagneticButton>
-            <MagneticButton href="#contact" className="btn btn-outline">
-              <span>CONTACT ME</span>
-            </MagneticButton>
+          <div className="hero-interests" aria-label="연구 관심 분야">
+            <span>VLA</span><span>3D Gaussian Splatting</span><span>Computer Vision</span><span>Spatial AI</span>
           </div>
-        </div>
-
-        {/* Right Column: React Slider Showcase */}
-        <div className="hero-visual-slider reveal-right" style={{ transitionDelay: '0.2s' }}>
-          <div className="hero-slider-wrapper">
-            <div className="hero-slider">
-              <div 
-                className="hero-slides" 
-                style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-              >
-                {slides.map((slide) => (
-                  <div className={`hero-slide${slide.portrait ? ' hero-slide--portrait' : ''}`} key={slide.id}>
-                    <img 
-                      src={slide.image} 
-                      alt={slide.alt} 
-                    />
-                  </div>
-                ))}
-              </div>
-              
-              {/* Dot Indicators */}
-              <div className="hero-slider-dots">
-                {slides.map((slide, index) => (
-                  <button
-                    key={index}
-                    className={`hero-dot ${activeSlide === index ? 'active' : ''}`}
-                    onClick={() => setActiveSlide(index)}
-                    aria-label={`${slide.alt} 보기`}
-                    aria-pressed={activeSlide === index}
-                  />
-                ))}
-              </div>
-            </div>
+          <div className="hero-btns">
+            <a className="btn btn-primary" href="#research">대표 연구 보기 <ArrowRight size={17} /></a>
+            <a className="btn btn-outline" href="https://github.com/minyook" target="_blank" rel="noopener noreferrer"><Github size={18} /> GitHub</a>
+            <a className="btn btn-outline" href="mailto:limminyuk0815@gmail.com"><Mail size={18} /> Email</a>
           </div>
+          <a className="hero-achievement" href="#research-awards">
+            <Trophy size={17} />
+            <span><strong>2026 우수논문상 2회 수상</strong> · 학술 실적 확인</span>
+            <ArrowRight size={15} />
+          </a>
         </div>
-
+        <figure className="hero-portrait">
+          <div className="hero-portrait-image">
+            <img src={import.meta.env.BASE_URL + 'document/profile.jpg'} alt="임민욱 프로필 사진" width="413" height="531" />
+          </div>
+          <figcaption>
+            <div><strong>임민욱</strong><span>M.S. Student</span></div>
+            <span className="hero-location"><MapPin size={14} /> Busan, KR</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ const skillGroups = [
     icon: ScanEye,
     technologies: ['Python', 'PyTorch', 'OpenCV', 'Semantic Segmentation', 'Object Detection', 'C++'],
     experience: '영상딥러닝 연구실에서 컴퓨터 비전과 딥러닝 기반 인지 기술 연구를 수행했습니다.',
-    links: [{ label: '연구 이력', href: '#about' }],
+    links: [{ label: '연구 이력', href: '#experience' }],
   },
   {
     title: 'LLM & On-device AI',
@@ -26,7 +26,7 @@ const skillGroups = [
     links: [
       { label: 'AI 키오스크', href: '#project-2' },
       { label: '응급실 공유 앱', href: '#project-3' },
-      { label: '센서 융합 연구 이력', href: '#about' },
+      { label: '센서 융합 연구 이력', href: '#experience' },
     ],
   },
   {
@@ -64,16 +64,6 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="skills-research-focus reveal-up">
-          <div>
-            <h3>석사과정 연구 방향</h3>
-            <p>시각·언어 기반 로봇 행동과 3차원 공간 이해를 중심으로 연구 방향을 구체화하고 있습니다.</p>
-          </div>
-          <ul className="skill-tags" aria-label="연구 관심 분야">
-            <li>VLA (Vision-Language-Action)</li>
-            <li>3DGS (3D Gaussian Splatting)</li>
-          </ul>
-        </div>
       </div>
     </section>
   );

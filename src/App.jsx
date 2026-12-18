@@ -1,10 +1,7 @@
 import { useEffect } from 'react';
-import useScrollReveal from './hooks/useScrollReveal';
-import Cursor from './components/Cursor';
-import Background from './components/Background';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
+import About, { Experience } from './components/About';
 import Research from './components/Research';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
@@ -13,9 +10,6 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
-  // Activate viewport scroll reveal animations (reveal-up, reveal-left, reveal-right)
-  useScrollReveal();
-
   // Code security features
   useEffect(() => {
     // Disable right-click for basic security
@@ -43,13 +37,6 @@ function App() {
 
   return (
     <>
-      {/* 1. Custom cursor with lerp physics */}
-      <Cursor />
-
-      {/* 2. Interactive grid and gradient light orbs background */}
-      <Background />
-
-      {/* 3. Sticky header navigation */}
       <Header />
 
       {/* Main sections */}
@@ -58,6 +45,7 @@ function App() {
         <About />
         <Research />
         <Projects />
+        <Experience />
         <Skills />
         <Qna />
         <Contact />

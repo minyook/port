@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, Smartphone, Ambulance, BrainCircuit, Calendar, ExternalLink } from './LucideIcons';
+import { Globe, Smartphone, Ambulance, BrainCircuit, Calendar, ExternalLink, ArrowRight } from './LucideIcons';
 import { Github } from './BrandIcons';
 import KioskDetailModal from './KioskDetailModal';
 import BreathDetailModal from './BreathDetailModal';
@@ -22,7 +22,6 @@ export default function Projects() {
       icon: Globe,
       github: 'https://github.com/minyook',
       notion: 'https://app.notion.com/p/Computer-Vision-Engineer-22dada2216e8807680a9fbdc51f67027?source=copy_link',
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80',
       badgeStyle: {}
     },
     {
@@ -69,38 +68,36 @@ export default function Projects() {
     }
   ];
 
+  const openDetails = (id) => {
+    if (id === 2) setIsKioskModalOpen(true);
+    if (id === 3) setIsBreathModalOpen(true);
+    if (id === 4) setIsOvernightModalOpen(true);
+  };
+
   return (
     <section className="section projects" id="projects">
       <div className="container">
         
         {/* Section Header */}
         <div className="section-header">
-          <span className="section-tag">OUR PROJECT</span>
-          <h2 className="section-title">대표 프로젝트 갤러리</h2>
+          <span className="section-tag">SELECTED PROJECTS</span>
+          <h2 className="section-title">개발 프로젝트</h2>
         </div>
         
         {/* 3-Column Projects Grid */}
         <div className="projects-grid">
-          {projectsData.map((project, index) => {
+          {[...projectsData].reverse().map((project) => {
             const isClickable = project.id === 2 || project.id === 3 || project.id === 4;
+            const Icon = project.icon;
             return (
-              <div 
+              <article
                 key={project.id} 
                 id={`project-${project.id}`}
-                className="project-card reveal-up"
-                style={{ 
-                  cursor: isClickable ? 'pointer' : 'default',
-                  transitionDelay: `${(index % 3) * 0.15}s` 
-                }}
-                onClick={(e) => {
-                  // If link buttons are clicked, do not trigger modal
-                  if (e.target.closest('a') || e.target.closest('.project-overlay-link-btn')) return;
-                  if (project.id === 2) setIsKioskModalOpen(true);
-                  if (project.id === 3) setIsBreathModalOpen(true);
-                  if (project.id === 4) setIsOvernightModalOpen(true);
+                className={`project-card${isClickable ? ' project-card-interactive' : ''}`}
+                onClick={(event) => {
+                  if (isClickable && !event.target.closest('a, button')) openDetails(project.id);
                 }}
               >
-                {/* Image Container with Zoom and Overlay */}
                 <div className="project-img-box">
                   {project.video ? (
                     <video 
@@ -109,54 +106,33 @@ export default function Projects() {
                       loop 
                       muted 
                       playsInline 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      aria-label="AI 키오스크 시연 영상"
                     />
-                  ) : (
+                  ) : project.image ? (
                     <img 
                       src={project.image} 
                       alt={project.name} 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      loading="lazy"
                     />
+                  ) : (
+                    <div className="project-visual-placeholder">
+                      <Icon size={48} />
+                      <span>Study Platform</span>
+                      <small>Web Development</small>
+                    </div>
                   )}
-                  
-                  {/* Badge */}
-                  <div className="project-badge" style={project.badgeStyle}>
-                    {project.badge}
-                  </div>
-
-                  {/* Hover Overlay */}
-                  <div className="project-overlay">
-                    <h4 className="project-overlay-title">{project.name}</h4>
-                    <p className="project-overlay-desc">{project.category}</p>
-                    {isClickable && (
-                      <div className="project-overlay-links">
-                        <button 
-                          className="project-overlay-link-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (project.id === 2) setIsKioskModalOpen(true);
-                            if (project.id === 3) setIsBreathModalOpen(true);
-                            if (project.id === 4) setIsOvernightModalOpen(true);
-                          }}
-                        >
-                          CASE STUDY
-                        </button>
-                      </div>
-                    )}
-                  </div>
                 </div>
-                
-                {/* Project Body */}
                 <div className="project-body">
-                  <span className="project-category">{project.category}</span>
+                  <div className="project-topline">
+                    <span className="project-category">{project.category}</span>
+                    <span className={`project-status${project.id === 2 || project.id === 3 ? ' project-status-award' : ''}`}>{project.badge}</span>
+                  </div>
                   <h3 className="project-name">{project.name}</h3>
-                  <p className="project-desc">{project.desc}</p>
-                  
-                  <span className="project-date" style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span className="project-date">
                     <Calendar size={12} />
                     {project.date}
                   </span>
-                  
+                  <p className="project-desc">{project.desc}</p>
                   <div className="project-tags">
                     {project.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
@@ -164,27 +140,30 @@ export default function Projects() {
                   </div>
                   
                   <div className="project-links">
+                    {isClickable && (
+                      <button type="button" className="project-details-button" onClick={() => openDetails(project.id)}>프로젝트 상세 <ArrowRight size={15} /></button>
+                    )}
                     <a 
                       href={project.github} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="project-link" 
-                      aria-label="Github 링크"
+                      aria-label="GitHub 프로필"
                     >
-                      <Github size={15} /> GitHub
+                      <Github size={15} /> GitHub 프로필
                     </a>
                     <a 
                       href={project.notion} 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="project-link" 
-                      aria-label="노션 링크"
+                      aria-label="포트폴리오 노션"
                     >
                       <ExternalLink size={15} /> Notion
                     </a>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
