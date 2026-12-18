@@ -137,7 +137,8 @@
     border-color: var(--primary);
 }
 
-.research-card-actions a:hover {
+.research-card-actions a:hover,
+.research-card-actions button:hover {
     background: var(--primary-glow);
     border-color: var(--primary);
 }
@@ -336,7 +337,8 @@
     color: var(--text-muted);
 }
 
-.research-gallery-controls button {
+.research-gallery-controls button,
+.research-gallery-controls a {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -347,6 +349,7 @@
 }
 
 .research-gallery-controls button:hover,
+.research-gallery-controls a:hover,
 .research-gallery-icon:hover {
     background: var(--primary-glow);
     border-color: var(--primary);
@@ -354,6 +357,24 @@
 
 .research-arrow-back {
     transform: rotate(180deg);
+}
+
+.research-certificate-dialog {
+    width: min(94vw, 720px);
+}
+
+.research-certificate-dialog .research-gallery-figure img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(72vh, 900px);
+    max-height: min(72dvh, 900px);
+    margin: 0 auto;
+    background: #fff;
+}
+
+.research-certificate-dialog .research-gallery-controls {
+    justify-content: flex-end;
 }
 
 .research a:focus-visible,

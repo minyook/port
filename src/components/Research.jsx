@@ -58,7 +58,7 @@ const results = [
   { value: '17 / 19', label: '근거쪽과 필수문구 충족', detail: '문서 내 질의에서 3회 모두 충족' },
 ];
 
-function ConferenceCard({ conference, onOpenGallery }) {
+function ConferenceCard({ conference, onOpenGallery, onOpenCertificate }) {
   return (
     <article className="research-card reveal-up" id={`research-${conference.id}`}>
       <div className="research-card-photos">
@@ -94,9 +94,9 @@ function ConferenceCard({ conference, onOpenGallery }) {
           <button type="button" className="research-gallery-button" onClick={() => onOpenGallery(conference, 0)}>
             현장 사진 {conference.photos.length}장 <ArrowRight size={15} />
           </button>
-          <a href={evidencePath(conference.id, 'certificate.pdf')} target="_blank" rel="noopener noreferrer">
-            <FileText size={16} /> 상장 PDF
-          </a>
+          <button type="button" onClick={() => onOpenCertificate(conference)}>
+            <FileText size={16} /> 상장 보기
+          </button>
           {conference.slides && (
             <a href={evidencePath(conference.id, conference.slides)} download="BB21-Plus-발표자료.pptx">
               <FileText size={16} /> 발표자료 PPTX
@@ -108,10 +108,12 @@ function ConferenceCard({ conference, onOpenGallery }) {
   );
 }
 
-function PhotoGallery({ conference, initialIndex, onClose }) {
+function EvidenceDialog({ conference, initialIndex, isCertificate, onClose }) {
   const [index, setIndex] = useState(initialIndex);
   const dialogRef = useRef(null);
-  const [file, caption] = conference.photos[index];
+  const [file, caption] = isCertificate
+    ? ['certificate.png', `${conference.name} 우수논문상 상장`]
+    : conference.photos[index];
   const total = conference.photos.length;
 
   useEffect(() => {
@@ -130,8 +132,8 @@ function PhotoGallery({ conference, initialIndex, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className="research-gallery-dialog"
-      aria-label={`${conference.name} 사진 갤러리`}
+      className={`research-gallery-dialog${isCertificate ? ' research-certificate-dialog' : ''}`}
+      aria-label={`${conference.name} ${isCertificate ? '상장' : '사진 갤러리'}`}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -140,7 +142,7 @@ function PhotoGallery({ conference, initialIndex, onClose }) {
         if (event.target === event.currentTarget) onClose();
       }}
       onKeyDown={(event) => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        if (!isCertificate && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
           event.preventDefault();
           move(event.key === 'ArrowLeft' ? -1 : 1);
         }
@@ -148,16 +150,24 @@ function PhotoGallery({ conference, initialIndex, onClose }) {
     >
       <div className="research-gallery-inner">
         <div className="research-gallery-header">
-          <h3>{conference.name}</h3>
-          <button type="button" className="research-gallery-icon" onClick={onClose} aria-label="사진 닫기"><X size={22} /></button>
+          <h3>{conference.name}{isCertificate && ' · 우수논문상'}</h3>
+          <button type="button" className="research-gallery-icon" onClick={onClose} aria-label={isCertificate ? '상장 닫기' : '사진 닫기'}><X size={22} /></button>
         </div>
         <figure className="research-gallery-figure">
           <img src={evidencePath(conference.id, file)} alt={caption} />
-          <figcaption aria-live="polite">{caption} <span>{index + 1} / {total}</span></figcaption>
+          {!isCertificate && <figcaption aria-live="polite">{caption} <span>{index + 1} / {total}</span></figcaption>}
         </figure>
         <div className="research-gallery-controls">
-          <button type="button" onClick={() => move(-1)}><ArrowRight size={18} className="research-arrow-back" /> 이전 사진</button>
-          <button type="button" onClick={() => move(1)}>다음 사진 <ArrowRight size={18} /></button>
+          {isCertificate ? (
+            <a href={evidencePath(conference.id, 'certificate.pdf')} download={`${conference.name}-우수논문상.pdf`}>
+              <FileText size={16} /> PDF 다운로드
+            </a>
+          ) : (
+            <>
+              <button type="button" onClick={() => move(-1)}><ArrowRight size={18} className="research-arrow-back" /> 이전 사진</button>
+              <button type="button" onClick={() => move(1)}>다음 사진 <ArrowRight size={18} /></button>
+            </>
+          )}
         </div>
       </div>
     </dialog>
@@ -165,7 +175,7 @@ function PhotoGallery({ conference, initialIndex, onClose }) {
 }
 
 export default function Research() {
-  const [gallery, setGallery] = useState(null);
+  const [evidence, setEvidence] = useState(null);
 
   return (
     <section className="section research" id="research">
@@ -177,7 +187,12 @@ export default function Research() {
 
         <div className="research-grid">
           {conferences.map((conference) => (
-            <ConferenceCard key={conference.id} conference={conference} onOpenGallery={(selected, index) => setGallery({ conference: selected, index })} />
+            <ConferenceCard
+              key={conference.id}
+              conference={conference}
+              onOpenGallery={(selected, index) => setEvidence({ conference: selected, index, isCertificate: false })}
+              onOpenCertificate={(selected) => setEvidence({ conference: selected, index: 0, isCertificate: true })}
+            />
           ))}
         </div>
 
@@ -223,7 +238,7 @@ export default function Research() {
         </article>
       </div>
 
-      {gallery && <PhotoGallery conference={gallery.conference} initialIndex={gallery.index} onClose={() => setGallery(null)} />}
+      {evidence && <EvidenceDialog conference={evidence.conference} initialIndex={evidence.index} isCertificate={evidence.isCertificate} onClose={() => setEvidence(null)} />}
     </section>
   );
 }
